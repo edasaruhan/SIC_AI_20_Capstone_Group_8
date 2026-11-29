@@ -1,0 +1,116 @@
+{
+ "oisst_n": 4731,
+ "oisst_years": [
+  2013,
+  2025
+ ],
+ "days_ge_289": {
+  "2013": 1,
+  "2014": 13,
+  "2015": 15,
+  "2016": 39,
+  "2017": 48,
+  "2018": 27,
+  "2019": 36,
+  "2020": 30,
+  "2021": 40,
+  "2022": 10,
+  "2023": 57,
+  "2024": 65,
+  "2025": 37
+ },
+ "annual_max": {
+  "2013": 28.9,
+  "2014": 29.39,
+  "2015": 29.44,
+  "2016": 29.68,
+  "2017": 29.77,
+  "2018": 29.72,
+  "2019": 29.58,
+  "2020": 29.75,
+  "2021": 30.01,
+  "2022": 29.44,
+  "2023": 30.14,
+  "2024": 30.47,
+  "2025": 30.09
+ },
+ "landsat_n": 256,
+ "match_n": 231,
+ "r": 0.971,
+ "bias": -0.13,
+ "mae": 0.66,
+ "landsat_min": 10.4,
+ "landsat_max": 32.1,
+ "monthly_mean": {
+  "1": 18.71,
+  "2": 17.68,
+  "3": 17.61,
+  "4": 18.64,
+  "5": 21.47,
+  "6": 24.88,
+  "7": 28.0,
+  "8": 29.13,
+  "9": 28.45,
+  "10": 26.07,
+  "11": 23.0,
+  "12": 20.26
+ },
+ "outlets_by_region": {
+  "East Asia": 36,
+  "Northern Europe": 12,
+  "Great Lakes": 11,
+  "N. American coast": 6,
+  "South Asia": 5,
+  "Mediterranean": 2,
+  "Other": 2
+ },
+ "images_by_region": {
+  "East Asia": 919,
+  "Northern Europe": 139,
+  "Great Lakes": 739,
+  "N. American coast": 375,
+  "South Asia": 149,
+  "Mediterranean": 17,
+  "Other": 94
+ },
+ "total_images": 2432,
+ "obis_species": 187,
+ "obis_classes": [
+  [
+   "Teleostei",
+   57
+  ],
+  [
+   "Aves",
+   53
+  ],
+  [
+   "Gastropoda",
+   17
+  ],
+  [
+   "Globothalamea",
+   12
+  ],
+  [
+   "Malacostraca",
+   7
+  ],
+  [
+   "Bivalvia",
+   7
+  ],
+  [
+   "Mammalia",
+   4
+  ],
+  [
+   "Magnoliopsida",
+   4
+  ],
+  [
+   "Dinophyceae",
+   4
+  ]
+ ]
+}
