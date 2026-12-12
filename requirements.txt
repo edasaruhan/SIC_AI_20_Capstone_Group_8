@@ -1,4 +1,10 @@
 numpy
+pandas
+openpyxl
 matplotlib
+scipy
 rasterio
 pyproj
+torch
+scikit-learn
+xgboost

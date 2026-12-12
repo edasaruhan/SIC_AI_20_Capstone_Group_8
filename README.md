@@ -7,7 +7,7 @@ Uydudan çalışan bir "deniz termometresi". Akkuyu Nükleer Santrali'nin soğut
 | İş | Ne yapar | Yöntem |
 |---|---|---|
 | **1. Bul** | Landsat görüntüsünde santral ısı izini otomatik bulur | U-Net |
-| **2. Tahmin et** | Akkuyu'nun ısı izini, 66 santralin gerçek uydu gözlemlerinden öğrenerek önceden tahmin eder | XGBoost |
+| **2. Tahmin et** | Akkuyu'nun ısı izini, 66 santralin gerçek uydu gözlemlerinden öğrenerek önceden tahmin eder | Ridge / XGBoost |
 | **3. İzle** | Santral öncesi ile sonrasını karşılaştırır; kaplumbağa, deniz çayırı ve balık alanlarını üstüne koyar | Streamlit |
 
 **SKA / SDG:** 14 (ana), 7, 13, 16
@@ -18,9 +18,10 @@ Uydudan çalışan bir "deniz termometresi". Akkuyu Nükleer Santrali'nin soğut
 
 | Klasör | İçerik |
 |---|---|
-| `belgeler/` | Fikir önerisi (EN), Literatür / Veri / Teknoloji incelemesi (TR + EN), Proje Kaynakları (TR). Her biri PDF + DOCX. |
+| `belgeler/` | Fikir önerisi (EN), Literatür / Veri / Teknoloji incelemesi (TR + EN), Proje Kaynakları (TR), Konsept Notu ve Uygulama Planı (TR + EN), Veri Hazırlama ve Model Keşfi (TR + EN). Her biri PDF + DOCX. |
 | `sunum/` | 5 dakikalık sunumun PDF'i (10 slayt + ek). |
 | `analiz/` | Veri çekme, harita ve grafik kodları; çekilmiş veriler; `sekiller/` altında üretilen haritalar ve grafikler. |
+| `analiz/ml/` | Veri hazırlama, öznitelikler, U-Net ve alan regresyonu kodları; `out/` altında metrikler, eğitilmiş U-Net (`unet.pt`) ve şekiller. |
 
 ## Veri kaynakları (hepsi açık, hesap gerekmez)
 
@@ -55,6 +56,25 @@ Kurulum: `pip install -r requirements.txt`. Kodlar çıktılarını çalıştır
 - **ΔT:** Her piksel, aynı sahnedeki deniz piksellerinin medyanından çıkarılır.
 - **Alan:** ΔT > 1 °C olan piksel sayısı × 900 m².
 
+## Model kodları (`analiz/ml/`)
+
+Veri: GCNT-Plume zip'ini (Zenodo, 1,7 GB) `veri/GCNT-Plume/` altına açın (git'e eklenmez). Komutlar `analiz/ml/` içinden, bu sırayla çalışır; 4 çekirdekli CPU'da toplam yaklaşık 1,5 saat (GPU gerekmez).
+
+| Adım | Dosya | Ne yapar | Çıktı (`out/`) |
+|---|---|---|---|
+| 1 | `prep.py <GCNT>/` | ΔT görüntüsü ile maskeyi eşleştirir, temizler (7.211 → 7.156 sahne), 60 m'ye indirger | `scenes.csv`, `cleaning_log.csv`, `arrays.npz` (git dışı) |
+| 2 | `fetch_env.py <GCNT>/location.xlsx` | Her santral ve Akkuyu için NOAA OISST aylık iklim, ETOPO1 derinlik (ERDDAP, anahtarsız) | `plant_env.csv`, `env/oisst_*.csv` |
+| 3 | `eda.py` | Keşifsel veri analizi şekilleri ve özet sayılar | `eda_stats.json`, `fig/eda_*` |
+| 4 | `seg.py` (`unet.py`) | Eşik kuralları + küçük U-Net; santral bazlı bölme (yaklaşık 45 dk) | `seg_metrics.json`, `seg_history.csv`, `seg_split.csv`, `unet.pt` |
+| 5 | `reg.py` (`reg_feats.py`) | Isı izi alanı regresyonu: ortalama, Ridge, Random Forest, XGBoost; santral bazlı iç içe çapraz doğrulama; Akkuyu tahmini | `reg_metrics.json`, `reg_explore.csv`, `reg_oof.csv`, `akkuyu_pred.csv` |
+| 6 | `figs_model.py` | Model değerlendirme şekilleri (TR + EN) | `fig/seg_*`, `fig/reg_*`, `fig/akkuyu_pred_*` |
+
+**İlk sonuçlar** (ayrıntı: `belgeler/Akkuyu_Data_Preparation_Model_Exploration.pdf`):
+- **Bölütleme (14 görülmemiş santral, 1.402 sahne):** U-Net IoU 0,610 / F1 0,758; en iyi eşik + konum kuralı IoU 0,392; sabit 1 °C eşiği 0,311. Akdeniz testinde (Vandellòs, Latina) U-Net IoU 0,623, eşik kuralı 0,209.
+- **Alan tahmini (66 santral, santral bazlı GroupKFold):** en iyisi Ridge (kurulu güç + mevsim + kıyı tipi + deniz sıcaklığı + batimetri), log alanda MAE 0,990; ortalama tahminciye göre %7,4 daha az hata. Santral kimliği varyansın yalnızca %36'sını açıklıyor; kalanı rüzgâr, akıntı gibi anlık koşullara bağlı. XGBoost bu veri boyutunda santralleri ezberliyor.
+- **Ön Akkuyu tahmini:** tek Landsat geçişinde beklenen ısı izi 1 ünite (1.200 MW) için 0,31–0,51 km², 4 ünite (4.800 MW) için 0,69–1,12 km²; %80 aralık yaklaşık 5 kat geniş.
+- **Not:** Etiketler GCNT-Plume yazarlarının yayımladığı U-Net maskeleridir, bağımsız saha ölçümü değildir.
+
 ## Öne çıkan bulgular
 
 - Akkuyu önünde deniz yüzeyi 28,9 °C'yi (*Posidonia oceanica* için stres sınırı) geçen gün sayısı: 2013'te 1, 2024'te 65 (OISST).
@@ -62,7 +82,7 @@ Kurulum: `pip install -r requirements.txt`. Kodlar çıktılarını çalıştır
 - Vandellòs'ta 1 °C'den sıcak alan: medyan 1,85 km², %90'lık dilim 5,6 km², en fazla 13,4 km².
 - Bio-ORACLE 2050'ler yaz maksimumu: 31,8 °C (SSP2-4.5) / 32,3 °C (SSP5-8.5).
 - OBIS'te bölgede 187 tür kaydı.
-- **Sınırlılık:** GCNT-Plume'daki 2.432 tahmin görüntüsünün yalnızca 17'si (%0,7) Akdeniz'den.
+- **Sınırlılık:** GCNT-Plume'daki 2.432 tahmin görüntüsünün yalnızca 17'si (%0,7) Akdeniz'den. Etiketli (maskeli) sahnelerde bu oran %3,6 (7.211 sahnenin 256'sı, 2 santral: Vandellòs ve Latina).
 
 ## Temel kaynaklar
 
