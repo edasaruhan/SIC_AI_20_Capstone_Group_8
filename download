@@ -1,8 +1,0 @@
-__pycache__/
-*.pyc
-.DS_Store
-~$*
-# büyük ara dosyalar (prep.py ile yeniden üretilir)
-analiz/ml/out/arrays.npz
-analiz/ml/out/scenes_raw.csv
-veri/GCNT-Plume/
