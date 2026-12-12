@@ -1,0 +1,648 @@
+{
+ "n": 7156,
+ "n_sites": 66,
+ "n_outlets": 73,
+ "sets": {
+  "A": [
+   "log_capacity",
+   "abs_lat",
+   "season_sin",
+   "season_cos",
+   "loc_Open",
+   "loc_Bay",
+   "loc_Estuary",
+   "loc_Lake",
+   "deep_outlet",
+   "sensor_tm",
+   "sensor_etm",
+   "valid_frac",
+   "year",
+   "plant_age"
+  ],
+  "B": [
+   "log_capacity",
+   "abs_lat",
+   "season_sin",
+   "season_cos",
+   "loc_Open",
+   "loc_Bay",
+   "loc_Estuary",
+   "loc_Lake",
+   "deep_outlet",
+   "sensor_tm",
+   "sensor_etm",
+   "valid_frac"
+  ],
+  "C": [
+   "log_capacity",
+   "abs_lat",
+   "season_sin",
+   "season_cos",
+   "loc_Open",
+   "loc_Bay",
+   "loc_Estuary",
+   "loc_Lake",
+   "deep_outlet",
+   "sensor_tm",
+   "sensor_etm",
+   "valid_frac",
+   "sst_clim",
+   "depth_med_5km",
+   "water_frac_5km"
+  ],
+  "D": [
+   "log_capacity",
+   "season_sin",
+   "season_cos"
+  ]
+ },
+ "grid": [
+  {
+   "max_depth": 2,
+   "min_child_weight": 20,
+   "n_estimators": 200,
+   "learning_rate": 0.03,
+   "subsample": 0.8,
+   "colsample_bytree": 0.8
+  },
+  {
+   "max_depth": 2,
+   "min_child_weight": 20,
+   "n_estimators": 500,
+   "learning_rate": 0.03,
+   "subsample": 0.8,
+   "colsample_bytree": 0.8
+  },
+  {
+   "max_depth": 2,
+   "min_child_weight": 100,
+   "n_estimators": 200,
+   "learning_rate": 0.03,
+   "subsample": 0.8,
+   "colsample_bytree": 0.8
+  },
+  {
+   "max_depth": 2,
+   "min_child_weight": 100,
+   "n_estimators": 500,
+   "learning_rate": 0.03,
+   "subsample": 0.8,
+   "colsample_bytree": 0.8
+  },
+  {
+   "max_depth": 3,
+   "min_child_weight": 20,
+   "n_estimators": 200,
+   "learning_rate": 0.03,
+   "subsample": 0.8,
+   "colsample_bytree": 0.8
+  },
+  {
+   "max_depth": 3,
+   "min_child_weight": 20,
+   "n_estimators": 500,
+   "learning_rate": 0.03,
+   "subsample": 0.8,
+   "colsample_bytree": 0.8
+  },
+  {
+   "max_depth": 3,
+   "min_child_weight": 100,
+   "n_estimators": 200,
+   "learning_rate": 0.03,
+   "subsample": 0.8,
+   "colsample_bytree": 0.8
+  },
+  {
+   "max_depth": 3,
+   "min_child_weight": 100,
+   "n_estimators": 500,
+   "learning_rate": 0.03,
+   "subsample": 0.8,
+   "colsample_bytree": 0.8
+  },
+  {
+   "max_depth": 5,
+   "min_child_weight": 20,
+   "n_estimators": 200,
+   "learning_rate": 0.03,
+   "subsample": 0.8,
+   "colsample_bytree": 0.8
+  },
+  {
+   "max_depth": 5,
+   "min_child_weight": 20,
+   "n_estimators": 500,
+   "learning_rate": 0.03,
+   "subsample": 0.8,
+   "colsample_bytree": 0.8
+  },
+  {
+   "max_depth": 5,
+   "min_child_weight": 100,
+   "n_estimators": 200,
+   "learning_rate": 0.03,
+   "subsample": 0.8,
+   "colsample_bytree": 0.8
+  },
+  {
+   "max_depth": 5,
+   "min_child_weight": 100,
+   "n_estimators": 500,
+   "learning_rate": 0.03,
+   "subsample": 0.8,
+   "colsample_bytree": 0.8
+  }
+ ],
+ "chosen": {
+  "A": [
+   {
+    "max_depth": 2,
+    "min_child_weight": 100,
+    "n_estimators": 200,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+   },
+   {
+    "max_depth": 2,
+    "min_child_weight": 20,
+    "n_estimators": 200,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+   },
+   {
+    "max_depth": 2,
+    "min_child_weight": 20,
+    "n_estimators": 200,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+   },
+   {
+    "max_depth": 2,
+    "min_child_weight": 20,
+    "n_estimators": 200,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+   },
+   {
+    "max_depth": 2,
+    "min_child_weight": 100,
+    "n_estimators": 200,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+   }
+  ],
+  "B": [
+   {
+    "max_depth": 2,
+    "min_child_weight": 100,
+    "n_estimators": 200,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+   },
+   {
+    "max_depth": 2,
+    "min_child_weight": 20,
+    "n_estimators": 200,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+   },
+   {
+    "max_depth": 2,
+    "min_child_weight": 20,
+    "n_estimators": 200,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+   },
+   {
+    "max_depth": 2,
+    "min_child_weight": 20,
+    "n_estimators": 200,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+   },
+   {
+    "max_depth": 2,
+    "min_child_weight": 100,
+    "n_estimators": 200,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+   }
+  ],
+  "C": [
+   {
+    "max_depth": 3,
+    "min_child_weight": 20,
+    "n_estimators": 200,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+   },
+   {
+    "max_depth": 2,
+    "min_child_weight": 20,
+    "n_estimators": 200,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+   },
+   {
+    "max_depth": 2,
+    "min_child_weight": 20,
+    "n_estimators": 200,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+   },
+   {
+    "max_depth": 2,
+    "min_child_weight": 20,
+    "n_estimators": 200,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+   },
+   {
+    "max_depth": 2,
+    "min_child_weight": 20,
+    "n_estimators": 200,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+   }
+  ],
+  "D": [
+   {
+    "max_depth": 2,
+    "min_child_weight": 100,
+    "n_estimators": 200,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+   },
+   {
+    "max_depth": 2,
+    "min_child_weight": 100,
+    "n_estimators": 200,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+   },
+   {
+    "max_depth": 2,
+    "min_child_weight": 100,
+    "n_estimators": 200,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+   },
+   {
+    "max_depth": 2,
+    "min_child_weight": 20,
+    "n_estimators": 200,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+   },
+   {
+    "max_depth": 2,
+    "min_child_weight": 20,
+    "n_estimators": 200,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+   }
+  ]
+ },
+ "best_set": "C",
+ "best_model": "ridge",
+ "xgb_params": {
+  "colsample_bytree": 0.8,
+  "learning_rate": 0.03,
+  "max_depth": 2,
+  "min_child_weight": 20,
+  "n_estimators": 200,
+  "subsample": 0.8
+ },
+ "metrics": {
+  "mean": {
+   "mae_log": 1.0686297801053914,
+   "rmse_log": 1.3606428662662304,
+   "r2": -0.018416312268630053,
+   "medae_km2": 0.40007938645771485,
+   "plant_r2": -0.03275593054321546,
+   "plant_mae_log": 0.796311452740742
+  },
+  "ridge": {
+   "mae_log": 0.9901294366119853,
+   "rmse_log": 1.277691392819289,
+   "r2": 0.10197384184761937,
+   "medae_km2": 0.37887841601836325,
+   "plant_r2": 0.24237486920481188,
+   "plant_mae_log": 0.696696722168896
+  },
+  "rf": {
+   "mae_log": 1.0549811442760257,
+   "rmse_log": 1.3559329761785028,
+   "r2": -0.01137798177961491,
+   "medae_km2": 0.3925968560387586,
+   "plant_r2": 0.02616454771434762,
+   "plant_mae_log": 0.7299330737328237
+  },
+  "xgb": {
+   "mae_log": 1.0311815359815846,
+   "rmse_log": 1.3229432546161992,
+   "r2": 0.03723680079429459,
+   "medae_km2": 0.3708692508957271,
+   "plant_r2": 0.05848389467522308,
+   "plant_mae_log": 0.7443443886728422
+  }
+ },
+ "explore": [
+  {
+   "set": "A",
+   "model": "mean",
+   "mae_log": 1.0686297801053914,
+   "rmse_log": 1.3606428662662304,
+   "r2": -0.018416312268630053,
+   "medae_km2": 0.40007938645771485,
+   "plant_r2": -0.03275593054321546,
+   "plant_mae_log": 0.796311452740742
+  },
+  {
+   "set": "A",
+   "model": "ridge",
+   "mae_log": 1.0220509534517421,
+   "rmse_log": 1.3040214005723063,
+   "r2": 0.06458035510363425,
+   "medae_km2": 0.39614563773703393,
+   "plant_r2": 0.20474836452739753,
+   "plant_mae_log": 0.7175764653799396
+  },
+  {
+   "set": "A",
+   "model": "rf",
+   "mae_log": 1.1025387544752914,
+   "rmse_log": 1.3897695789174402,
+   "r2": -0.062484617072138704,
+   "medae_km2": 0.4427924244978586,
+   "plant_r2": 0.053463339553087685,
+   "plant_mae_log": 0.7836074250958577
+  },
+  {
+   "set": "A",
+   "model": "xgb",
+   "mae_log": 1.0780661218507666,
+   "rmse_log": 1.363796537517743,
+   "r2": -0.02314271387119815,
+   "medae_km2": 0.4197646455868508,
+   "plant_r2": 0.03557857141446785,
+   "plant_mae_log": 0.7832499705407321
+  },
+  {
+   "set": "B",
+   "model": "mean",
+   "mae_log": 1.0686297801053914,
+   "rmse_log": 1.3606428662662304,
+   "r2": -0.018416312268630053,
+   "medae_km2": 0.40007938645771485,
+   "plant_r2": -0.03275593054321546,
+   "plant_mae_log": 0.796311452740742
+  },
+  {
+   "set": "B",
+   "model": "ridge",
+   "mae_log": 1.0229646005255826,
+   "rmse_log": 1.3044542222515576,
+   "r2": 0.06395929613615636,
+   "medae_km2": 0.39756241819207533,
+   "plant_r2": 0.21587192308959102,
+   "plant_mae_log": 0.712965348746463
+  },
+  {
+   "set": "B",
+   "model": "rf",
+   "mae_log": 1.1072850582281069,
+   "rmse_log": 1.3913565076593084,
+   "r2": -0.06491242963041532,
+   "medae_km2": 0.4422138417159052,
+   "plant_r2": 0.06365689144586106,
+   "plant_mae_log": 0.7852209483911579
+  },
+  {
+   "set": "B",
+   "model": "xgb",
+   "mae_log": 1.0700207366177528,
+   "rmse_log": 1.3549781317262504,
+   "r2": -0.009954063861489004,
+   "medae_km2": 0.4119531363184315,
+   "plant_r2": 0.051084115994550205,
+   "plant_mae_log": 0.7745950503137011
+  },
+  {
+   "set": "C",
+   "model": "mean",
+   "mae_log": 1.0686297801053914,
+   "rmse_log": 1.3606428662662304,
+   "r2": -0.018416312268630053,
+   "medae_km2": 0.40007938645771485,
+   "plant_r2": -0.03275593054321546,
+   "plant_mae_log": 0.796311452740742
+  },
+  {
+   "set": "C",
+   "model": "ridge",
+   "mae_log": 0.9901294366119853,
+   "rmse_log": 1.277691392819289,
+   "r2": 0.10197384184761937,
+   "medae_km2": 0.37887841601836325,
+   "plant_r2": 0.24237486920481188,
+   "plant_mae_log": 0.696696722168896
+  },
+  {
+   "set": "C",
+   "model": "rf",
+   "mae_log": 1.0549811442760257,
+   "rmse_log": 1.3559329761785028,
+   "r2": -0.01137798177961491,
+   "medae_km2": 0.3925968560387586,
+   "plant_r2": 0.02616454771434762,
+   "plant_mae_log": 0.7299330737328237
+  },
+  {
+   "set": "C",
+   "model": "xgb",
+   "mae_log": 1.0311815359815846,
+   "rmse_log": 1.3229432546161992,
+   "r2": 0.03723680079429459,
+   "medae_km2": 0.3708692508957271,
+   "plant_r2": 0.05848389467522308,
+   "plant_mae_log": 0.7443443886728422
+  },
+  {
+   "set": "D",
+   "model": "mean",
+   "mae_log": 1.0686297801053914,
+   "rmse_log": 1.3606428662662304,
+   "r2": -0.018416312268630053,
+   "medae_km2": 0.40007938645771485,
+   "plant_r2": -0.03275593054321546,
+   "plant_mae_log": 0.796311452740742
+  },
+  {
+   "set": "D",
+   "model": "ridge",
+   "mae_log": 1.0091090693347704,
+   "rmse_log": 1.2950685100646593,
+   "r2": 0.07738069863893005,
+   "medae_km2": 0.37292148202406084,
+   "plant_r2": 0.19567845405117268,
+   "plant_mae_log": 0.6980111198556223
+  },
+  {
+   "set": "D",
+   "model": "rf",
+   "mae_log": 1.1196627467020304,
+   "rmse_log": 1.4274771723017954,
+   "r2": -0.12092199901769596,
+   "medae_km2": 0.44942983614157395,
+   "plant_r2": -0.038799665259231064,
+   "plant_mae_log": 0.7784074283080561
+  },
+  {
+   "set": "D",
+   "model": "xgb",
+   "mae_log": 1.043519515102874,
+   "rmse_log": 1.3264570489776069,
+   "r2": 0.032115727729336796,
+   "medae_km2": 0.3905764669181354,
+   "plant_r2": 0.14368682085198115,
+   "plant_mae_log": 0.7202637601023181
+  }
+ ],
+ "var_plant": 0.3555372800820301,
+ "var_plant_month": 0.4796277362821183,
+ "shap_mean_abs": {
+  "Kurulu g\u00fc\u00e7": 0.30501508712768555,
+  "Mevsim": 0.0934174433350563,
+  "Enlem": 0.060551658272743225,
+  "K\u0131y\u0131 tipi": 0.018374349921941757,
+  "De\u015farj derinli\u011fi": 0.0,
+  "Sens\u00f6r": 0.0001270644279429689,
+  "Bulutsuz su oran\u0131": 0.023743687197566032,
+  "Deniz s\u0131cakl\u0131\u011f\u0131 (iklim)": 0.02907394990324974,
+  "Batimetri": 0.2562527060508728
+ },
+ "linear_contrib": {
+  "Kurulu g\u00fc\u00e7": 0.3852308222985701,
+  "Mevsim": 0.17632893612554199,
+  "Enlem": 0.1090850143599683,
+  "K\u0131y\u0131 tipi": 0.23892680750358747,
+  "De\u015farj derinli\u011fi": 0.06928454984070952,
+  "Sens\u00f6r": 0.024007337136865863,
+  "Bulutsuz su oran\u0131": 0.039314069210029425,
+  "Deniz s\u0131cakl\u0131\u011f\u0131 (iklim)": 0.16856310173755412,
+  "Batimetri": 0.4348334412765258
+ },
+ "linear_coef": {
+  "log_capacity": 0.4950469631533611,
+  "abs_lat": -0.14180870769340664,
+  "season_sin": -0.04041406356159055,
+  "season_cos": -0.1963742073999573,
+  "loc_Open": 0.08642641858346523,
+  "loc_Bay": 0.1434305120433864,
+  "loc_Estuary": -0.03473657456826462,
+  "loc_Lake": -0.19836154251188598,
+  "deep_outlet": 0.11029851166036787,
+  "sensor_tm": -0.03321546647920598,
+  "sensor_etm": -0.031095254869627286,
+  "valid_frac": 0.05290824876254785,
+  "sst_clim": -0.20437055336556836,
+  "depth_med_5km": -0.1062639716678919,
+  "water_frac_5km": -0.5162614309672648
+ },
+ "interval_q": [
+  -1.6498477803879714,
+  1.4838697334373827
+ ],
+ "all_median_km2": 0.574989424314751,
+ "akkuyu": {
+  "1200": {
+   "mean": 0.3956624078485957,
+   "aug": {
+    "capacity": 1200.0,
+    "month": 8.0,
+    "area_km2": 0.3935171484110523,
+    "lo": 0.07558643725554091,
+    "hi": 1.7354020237819092,
+    "sst": 29.006129032258062
+   },
+   "feb": {
+    "capacity": 1200.0,
+    "month": 2.0,
+    "area_km2": 0.3738826647272172,
+    "lo": 0.07181506242472184,
+    "hi": 1.6488143798674737,
+    "sst": 17.427037037037035
+   },
+   "peak": {
+    "capacity": 1200.0,
+    "month": 5.0,
+    "area_km2": 0.5056714871237993,
+    "lo": 0.09712894669960877,
+    "hi": 2.2300002062598865,
+    "sst": 21.312258064516133
+   }
+  },
+  "4800": {
+   "mean": 0.8733597803208178,
+   "aug": {
+    "capacity": 4800.0,
+    "month": 8.0,
+    "area_km2": 0.8686244724575016,
+    "lo": 0.16684464565557994,
+    "hi": 3.8306149388810335,
+    "sst": 29.006129032258062
+   },
+   "feb": {
+    "capacity": 4800.0,
+    "month": 2.0,
+    "area_km2": 0.8252845745630606,
+    "lo": 0.15851995514059927,
+    "hi": 3.6394869364033604,
+    "sst": 17.427037037037035
+   },
+   "peak": {
+    "capacity": 4800.0,
+    "month": 5.0,
+    "area_km2": 1.1161867545373128,
+    "lo": 0.21439619703477927,
+    "hi": 4.922359192131741,
+    "sst": 21.312258064516133
+   }
+  }
+ },
+ "env_coverage": {
+  "sst": 1.0,
+  "depth": 0.7853549468977082
+ },
+ "akkuyu_env": {
+  "plant": "Akkuyu",
+  "depth_med_5km": 51.0,
+  "depth_max_5km": 148.0,
+  "water_frac_5km": 0.3666666666666666,
+  "sst_lat": 36.125,
+  "sst_lon": 33.625,
+  "sst_cell_km": 7.837975168852782
+ }
+}

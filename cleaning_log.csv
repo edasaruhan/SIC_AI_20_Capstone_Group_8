@@ -1,0 +1,7 @@
+kural,atılan
+ΔT görüntüsü bulunamayan maske,0
+aynı sahnenin tekrarı,0
+geçerli piksel < %15 (bulut/kara),0
+arka plan ΔT medyanı |x| > 2 °C (referans kayması),44
+ısı izinde ΔT > 20 °C (sensör/bulut kenarı hatası),11
+santral bilgisi eksik,0
